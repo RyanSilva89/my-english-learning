@@ -559,6 +559,8 @@ button.btn { border: none; cursor: pointer; }
 .vocab-list { display: flex; flex-direction: column; gap: 10px; }
 .vocab-list__name { font-size: 1.2rem; font-weight: 700; }
 .vocab-list__numbers { display: flex; gap: 16px; flex-wrap: wrap; font-size: .9rem; color: var(--text-muted); }
+.vocab-list__stories { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.vocab-list__stories .btn { width: 100%; text-align: left; }
 .vocab-list__numbers strong { color: var(--text); font-size: 1.1rem; }
 .vocab-list .btn[disabled] { opacity: .5; cursor: default; }
 .vocab-card { max-width: 640px; text-align: center; }
@@ -684,3 +686,5 @@ button.btn { border: none; cursor: pointer; }
 .story .btn[disabled]:not(.story__option) { opacity: .5; cursor: not-allowed; }
 .story__text:focus-visible, .story__tile:focus-visible, .vocab-speak:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .vocab-card__from { color: var(--text-muted); font-size: .88rem; margin: -8px 0 20px; }
+.builder { display: flex; flex-direction: column; gap: 16px; }
+.story__cards li + li { margin-top: 8px; }

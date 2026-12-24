@@ -92,6 +92,14 @@ function renderTopics() {
 
     <section class="card practice-mix">
       <div>
+        <h2 class="card__title">🧩 Montar frases</h2>
+        <p class="card__meta">Coloque as palavras na ordem certa: pronomes, verbo to be, adjetivos e comparações.</p>
+      </div>
+      <a class="btn" href="montar.html">Montar frases</a>
+    </section>
+
+    <section class="card practice-mix">
+      <div>
         <h2 class="card__title">🔀 Treino misturado</h2>
         <p class="card__meta">${studied.length >= 2
           ? `Mistura as ${studied.length} categorias que você já estudou, com as mais fracas aparecendo mais. É o mais parecido com usar o inglês de verdade: você precisa descobrir qual regra usar.`

@@ -69,20 +69,7 @@ function grade(data, list, item, correct) {
   saveData(data);
 }
 
-/* ---------- 2. Ouvir (voz do próprio navegador, funciona sem internet) ---------- */
-
-function speak(text) {
-  if (!("speechSynthesis" in window)) return alert("Este navegador não tem voz para ler em voz alta.");
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("en"));
-  if (voice) u.voice = voice;
-  u.rate = 0.9; // um pouco mais devagar
-  speechSynthesis.speak(u);
-}
-
-/* ---------- 3. Minhas palavras (o que você salva dos vídeos) ----------
+/* ---------- 2. Minhas palavras (o que você salva dos vídeos) ----------
    data.vocabCustom = [{ id, en, pt, lessonId, createdAt }]
    Vira uma lista igual às outras, com a mesma revisão em cartões. */
 
@@ -101,13 +88,7 @@ function customList() {
 const allLists = () => [...VOCAB_LISTS, customList()];
 const findList = (id) => allLists().find((l) => l.id === id);
 
-// Texto digitado por você vai para a tela: escapar evita que vire código HTML
-function escapeHtml(text) {
-  return String(text ?? "").replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-/* ---------- 4. Desenho ---------- */
+/* ---------- 3. Desenho ---------- */
 
 let vocabData = null;
 let round = null; // { list, queue, firstLen, i, ok, wrong }
@@ -133,7 +114,9 @@ function renderLists() {
     <div class="cards-grid">${allLists().map((list) => {
       const s = listStats(vocabData, list);
       const queue = buildQueue(vocabData, list).length;
-      const listStory = storyOfList(list.id); // história para ver as frases antes dos cartões
+      const stories = storiesOfList(list.id); // para ver as frases em uma situação antes dos cartões
+      const isRead = (story) => Boolean(vocabData.storiesDone?.[story.id]);
+      const nextStory = stories.find((story) => !isRead(story));
       return `<section class="card vocab-list">
         <h2 class="vocab-list__name">${list.name}</h2>
         <p class="card__meta">${list.description}</p>
@@ -143,9 +126,10 @@ function renderLists() {
           <span><strong>${s.unseen}</strong> novas</span>
         </div>
         <div class="dist__track"><span class="dist__fill" style="width:${s.total ? (s.mastered / s.total) * 100 : 0}%"></span></div>
-        ${listStory ? `<p class="card__meta">${vocabData.storiesDone?.[listStory.id] ? "✔ História lida. Pode repetir quando quiser." : "Comece pela história: você vê as frases em uma situação antes de revisar."}</p>` : ""}
+        ${stories.length ? `<p class="card__meta">${nextStory ? "Comece por uma história: você vê as frases em uma situação antes de revisar." : "✔ Histórias lidas. Pode repetir quando quiser."}</p>
+        <div class="vocab-list__stories">${stories.map((story) =>
+          `<button class="btn btn--sm ${story === nextStory ? "" : "btn--ghost"}" data-story="${story.id}">${isRead(story) ? "✔" : "📖"} ${escapeHtml(story.title)}</button>`).join("")}</div>` : ""}
         <div class="form__actions test-actions">
-          ${listStory ? `<button class="btn ${vocabData.storiesDone?.[listStory.id] ? "btn--ghost" : ""}" data-story="${list.id}">📖 ${listStory.title}</button>` : ""}
           ${list.custom && !s.total
             ? `<p class="card__meta">Nenhuma palavra ainda. Salve as que aparecerem nos seus vídeos.</p>`
             : `<button class="btn" data-study="${list.id}" ${queue ? "" : "disabled"}>${queue ? `Estudar (${queue})` : "Nada para hoje ✔"}</button>
@@ -158,7 +142,7 @@ function renderLists() {
   vocabRoot().querySelectorAll("[data-study]").forEach((b) =>
     b.addEventListener("click", () => startRound(findList(b.dataset.study))));
   vocabRoot().querySelectorAll("[data-story]").forEach((b) =>
-    b.addEventListener("click", () => startStory(storyOfList(b.dataset.story))));
+    b.addEventListener("click", () => startStory(STORIES.find((s) => s.id === b.dataset.story))));
   vocabRoot().querySelectorAll("[data-see]").forEach((b) =>
     b.addEventListener("click", () => renderFullList(findList(b.dataset.see))));
   document.querySelector("#vocab-add").addEventListener("click", () => renderAddForm());

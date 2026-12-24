@@ -1,6 +1,6 @@
 /* =========================================================
    vocab-listas.js — listas de vocabulário (frases e palavras)
-   Focadas no seu uso real: trabalho na fábrica e trâmites no Japão.
+   Focadas no seu uso real: fábrica, trâmites no Japão, dia a dia e código.
    Formato: V(id, inglês, português). O id nunca deve mudar, porque
    é por ele que a revisão lembra o que você já sabe.
    Para acrescentar, copie uma linha e use um id novo.
@@ -78,3 +78,69 @@ V2(27, "fee", "taxa");
 V2(28, "city hall", "prefeitura");
 V2(29, "health insurance card", "cartão do seguro de saúde");
 V2(30, "receipt", "recibo");
+
+/* ---------- Dia a dia ---------- */
+const V3 = VList("dia", "🏠 Dia a dia", "Casa, compras, comida e horários");
+V3(1, "I wake up at six.", "Eu acordo às seis.");
+V3(2, "I'm hungry.", "Estou com fome.");
+V3(3, "I'm going to the store.", "Estou indo ao mercado.");
+V3(4, "Do you need anything?", "Você precisa de alguma coisa?");
+V3(5, "We don't have any milk.", "Não temos leite.");
+V3(6, "How much is this?", "Quanto custa isto?");
+V3(7, "It's too expensive.", "É caro demais.");
+V3(8, "Do you have a bigger one?", "Você tem um maior?");
+V3(9, "I'm just looking, thanks.", "Só estou olhando, obrigado(a).");
+V3(10, "Can I pay by card?", "Posso pagar com cartão?");
+V3(11, "I'd like a coffee, please.", "Eu queria um café, por favor.");
+V3(12, "What do you want to eat?", "O que você quer comer?");
+V3(13, "I'm cooking dinner.", "Estou fazendo o jantar.");
+V3(14, "I'm on my way.", "Estou a caminho.");
+V3(15, "I'm tired. I'm going to bed.", "Estou cansado(a). Vou dormir.");
+V3(16, "See you tomorrow.", "Até amanhã.");
+V3(17, "It's raining.", "Está chovendo.");
+V3(18, "What are you doing this weekend?", "O que você vai fazer neste fim de semana?");
+V3(19, "breakfast", "café da manhã");
+V3(20, "lunch", "almoço");
+V3(21, "dinner", "jantar");
+V3(22, "bread", "pão");
+V3(23, "water", "água");
+V3(24, "umbrella", "guarda-chuva");
+V3(25, "bag", "sacola, bolsa");
+V3(26, "key", "chave");
+V3(27, "cheap", "barato");
+V3(28, "expensive", "caro");
+V3(29, "early", "cedo");
+V3(30, "late", "tarde, atrasado");
+
+/* ---------- Inglês para dev ---------- */
+const V4 = VList("dev", "💻 Inglês para dev", "Erros, revisão de código e termos de HTML, CSS e Git");
+V4(1, "The button doesn't work.", "O botão não funciona.");
+V4(2, "I found a bug.", "Encontrei um bug.");
+V4(3, "I fixed the bug.", "Corrigi o bug.");
+V4(4, "Can you review my code?", "Você pode revisar meu código?");
+V4(5, "It works on my machine.", "Funciona na minha máquina.");
+V4(6, "I need help with this error.", "Preciso de ajuda com este erro.");
+V4(7, "Try to refresh the page.", "Tente recarregar a página.");
+V4(8, "The page is loading.", "A página está carregando.");
+V4(9, "The page is too slow.", "A página está lenta demais.");
+V4(10, "I'm still working on it.", "Ainda estou trabalhando nisso.");
+V4(11, "It's done.", "Está pronto.");
+V4(12, "Click the button to open the menu.", "Clique no botão para abrir o menu.");
+V4(13, "This function returns a number.", "Esta função retorna um número.");
+V4(14, "The file is missing.", "O arquivo está faltando.");
+V4(15, "What does this error mean?", "O que este erro significa?");
+V4(16, "Let me check.", "Deixe-me verificar.");
+V4(17, "button", "botão");
+V4(18, "width", "largura");
+V4(19, "height", "altura");
+V4(20, "background", "fundo");
+V4(21, "file", "arquivo");
+V4(22, "folder", "pasta");
+V4(23, "form", "formulário");
+V4(24, "to add", "adicionar");
+V4(25, "to delete", "apagar");
+V4(26, "to update", "atualizar");
+V4(27, "required", "obrigatório");
+V4(28, "default", "padrão");
+V4(29, "branch", "ramificação, versão paralela do código");
+V4(30, "deadline", "prazo");
