@@ -25,4 +25,5 @@ document.addEventListener("DOMContentLoaded", () => {
   if (page === "level-test") initLevelTestPage(data);
   if (page === "practice") initPracticePage(data);
   if (page === "vocab") initVocabPage(data);
+  if (page === "build") initBuildPage(data);
 });

@@ -1,28 +1,40 @@
 /* =========================================================
    historia.js — mostra uma história de historias.js em 4 passos:
    1. ler e ouvir → 2. perguntas → 3. montar a frase → 4. cartões
-   Usa a tela, a voz e os cartões do vocab.js.
+   Usa a tela e os cartões do vocab.js e o montador do montar.js.
    data.storiesDone = { [id da história]: "AAAA-MM-DD" }
    ========================================================= */
 
 const STORY_STEPS = ["Ler e ouvir", "Entender", "Montar", "Cartões"];
-const VOICE_PITCH = { "Ana": 1.2, "Mr. Sato": 0.7 }; // diferencia quem fala
 
 let story = null; // { data: história, qi: pergunta atual, bi: frase atual, ok, total }
 
-const storyOfList = (listId) => STORIES.find((s) => s.listId === listId);
+const storiesOfList = (listId) => STORIES.filter((s) => s.listId === listId);
+
+const storyOfCard = (itemId) => STORIES.find((s) => s.lines.some((l) => l[3] === itemId));
+const isStoryRead = (data, s) => Boolean(data.storiesDone?.[s.id]);
+
+// Ordem dos cartões novos: histórias lidas, depois as não lidas (uma por vez), depois os sem história
+function storyOrder(data, itemId) {
+  const s = storyOfCard(itemId);
+  if (!s) return 2 * STORIES.length;
+  return STORIES.indexOf(s) + (isStoryRead(data, s) ? 0 : STORIES.length);
+}
+
+// História que ainda falta ler para os cartões novos desta fila (ou undefined)
+function storyToReadFirst(data, queue) {
+  const item = queue.find((i) => !reviewOf(data, i.id) && storyOfCard(i.id) && !isStoryRead(data, storyOfCard(i.id)));
+  return item && storyOfCard(item.id);
+}
 
 // O que veio logo ANTES desta frase na história: ajuda a lembrar da situação ao virar o cartão
 function storyLineOf(itemId) {
   for (const s of STORIES) {
+    if (!isStoryRead(vocabData, s)) continue; // só faz sentido se você já leu
     const i = s.lines.findIndex((l) => l[3] === itemId);
     if (i > 0) return { speaker: s.lines[i - 1][0], text: s.lines[i - 1][1] };
   }
   return null;
-}
-
-function stopVoice() {
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
 }
 
 function startStory(data) {
@@ -107,7 +119,7 @@ function playLines(indexes, rate) {
     u.lang = "en-US";
     if (voice) u.voice = voice;
     u.rate = rate;
-    u.pitch = VOICE_PITCH[who] || 1;
+    u.pitch = story.data.pitch[who] || 1;
     u.onstart = () => markPlaying(i);
     u.onend = () => markPlaying(null);
     speechSynthesis.speak(u);
@@ -135,92 +147,27 @@ function renderStoryQuestion() {
       if (Number(x.dataset.option) === q.answer) x.classList.add("is-right");
       else if (x === b) x.classList.add("is-wrong");
     });
-    showStoryFeedback(correct ? "✓ Certo!" : "✗ Ainda não.", q.why, () => {
+    showFeedback(document.querySelector("#story-feedback"), correct ? "✓ Certo!" : "✗ Ainda não.", q.why, () => {
       story.qi++;
       if (story.qi < story.data.questions.length) renderStoryQuestion(); else renderStoryBuild();
     });
   }));
 }
 
-function showStoryFeedback(title, text, onNext) {
-  const box = document.querySelector("#story-feedback");
-  box.innerHTML = `
-    <p class="story__feedback"><strong>${escapeHtml(title)}</strong> ${escapeHtml(text)}</p>
-    <div class="form__actions"><button class="btn" id="story-next">Continuar →</button></div>`;
-  const next = document.querySelector("#story-next");
-  next.addEventListener("click", onNext);
-  next.focus();
-}
-
 /* ---------- Passo 3: montar a frase ---------- */
-
-function shuffleWords(words) {
-  let mixed = shuffle(words);
-  while (mixed.join(" ") === words.join(" ")) mixed = shuffle(words); // nunca já na ordem certa
-  return mixed;
-}
 
 function renderStoryBuild() {
   const item = story.data.build[story.bi];
-  const words = item.en.split(" ");
-  const tiles = shuffleWords(words);
-  let chosen = [];      // posições em "tiles", na ordem em que você tocou
-  let firstTry = true;  // só a primeira tentativa conta
-
   drawStory(3, `
-    <p class="card__meta">Frase ${story.bi + 1} de ${story.data.build.length}. Toque nas palavras na ordem certa.</p>
-    <p class="story__question">${escapeHtml(item.pt)}</p>
-    <div class="story__answer" id="story-answer" aria-label="Sua frase" aria-live="polite"></div>
-    <div class="story__tiles" id="story-tiles"></div>
-    <div class="form__actions" id="story-build-actions">
-      <button class="btn" id="story-check">Conferir</button>
-      <button class="btn btn--ghost" id="story-reveal">Ver a resposta</button>
-    </div>
-    <div id="story-feedback" role="status"></div>`);
-
-  const answer = document.querySelector("#story-answer");
-  const bank = document.querySelector("#story-tiles");
-  const check = document.querySelector("#story-check");
-
-  const tile = (i, onClick) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "story__tile";
-    b.lang = "en";
-    b.textContent = tiles[i];
-    b.addEventListener("click", onClick);
-    return b;
-  };
-  const draw = () => {
-    answer.replaceChildren(...chosen.map((i) => tile(i, () => { chosen = chosen.filter((c) => c !== i); draw(); })));
-    bank.replaceChildren(...tiles.map((_, i) => i).filter((i) => !chosen.includes(i))
-      .map((i) => tile(i, () => { chosen.push(i); draw(); })));
-    check.disabled = chosen.length !== tiles.length;
-  };
-  const finish = (title) => {
-    if (firstTry) logStoryAnswer(`h-${story.data.id}-b${story.bi}`, "estrutura", title.startsWith("✓"));
-    chosen = [];
-    answer.innerHTML = `<p class="story__done" lang="en">${escapeHtml(item.en)}</p>`;
-    bank.replaceChildren();
-    document.querySelector("#story-build-actions").hidden = true;
-    speak(item.en);
-    showStoryFeedback(title, item.tip, () => {
+    <p class="card__meta">Frase ${story.bi + 1} de ${story.data.build.length}</p>
+    <div id="story-builder"></div>`);
+  renderBuilder(document.querySelector("#story-builder"), item, {
+    onFirstTry: (correct) => logStoryAnswer(`h-${story.data.id}-b${story.bi}`, "estrutura", correct),
+    onNext: () => {
       story.bi++;
       if (story.bi < story.data.build.length) renderStoryBuild(); else renderStoryEnd();
-    });
-  };
-
-  check.addEventListener("click", () => {
-    if (chosen.map((i) => tiles[i]).join(" ") === item.en) return finish("✓ Certo!");
-    if (firstTry) logStoryAnswer(`h-${story.data.id}-b${story.bi}`, "estrutura", false);
-    firstTry = false;
-    const right = chosen.findIndex((i, pos) => tiles[i] !== words[pos]); // quantas certas desde o começo
-    document.querySelector("#story-feedback").innerHTML = `<p class="story__feedback"><strong>Quase!</strong> ${
-      right ? `Até "${escapeHtml(words.slice(0, right).join(" "))}" está certo.` : `A frase começa com "${escapeHtml(words[0])}".`
-    } Toque em uma palavra para tirar e tente de novo.</p>`;
+    }
   });
-  document.querySelector("#story-reveal").addEventListener("click", () => finish("Veja como fica:"));
-  draw();
 }
 
 /* ---------- Passo 4: cartões ---------- */
