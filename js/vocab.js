@@ -54,7 +54,9 @@ function buildQueue(data, list) {
   const today = toISODate(new Date());
   const due = list.items.filter((i) => { const r = reviewOf(data, i.id); return r && r.due <= today; });
   const freeNew = Math.max(0, NEW_PER_DAY - newStartedToday(data, list.id));
-  const fresh = list.items.filter((i) => !reviewOf(data, i.id)).slice(0, freeNew);
+  const fresh = list.items.filter((i) => !reviewOf(data, i.id))
+    .sort((a, b) => storyOrder(data, a.id) - storyOrder(data, b.id)) // historia.js
+    .slice(0, freeNew);
   return [...shuffle(due), ...fresh];
 }
 
@@ -125,10 +127,12 @@ function renderLists() {
     </section>` : ""}
     <div class="cards-grid">${allLists().map((list) => {
       const s = listStats(vocabData, list);
-      const queue = buildQueue(vocabData, list).length;
+      const cards = buildQueue(vocabData, list);
+      const queue = cards.length;
+      const readFirst = storyToReadFirst(vocabData, cards); // história antes dos cartões dela
       const stories = storiesOfList(list.id); // para ver as frases em uma situação antes dos cartões
-      const isRead = (story) => Boolean(vocabData.storiesDone?.[story.id]);
-      const nextStory = stories.find((story) => !isRead(story));
+      const isRead = (story) => isStoryRead(vocabData, story);
+      const nextStory = readFirst || stories.find((story) => !isRead(story));
       return `<section class="card vocab-list">
         <h2 class="vocab-list__name">${list.name}</h2>
         <p class="card__meta">${list.description}</p>
@@ -138,13 +142,13 @@ function renderLists() {
           <span><strong>${s.unseen}</strong> novas</span>
         </div>
         <div class="dist__track"><span class="dist__fill" style="width:${s.total ? (s.mastered / s.total) * 100 : 0}%"></span></div>
-        ${stories.length ? `<p class="card__meta">${nextStory ? "Comece por uma história: você vê as frases em uma situação antes de revisar." : "✔ Histórias lidas. Pode repetir quando quiser."}</p>
+        ${stories.length ? `<p class="card__meta">${nextStory ? "<strong>1º</strong> leia a história em azul. <strong>2º</strong> estude os cartões dela." : "✔ Histórias lidas. Pode repetir quando quiser."}</p>
         <div class="vocab-list__stories">${stories.map((story) =>
           `<button class="btn btn--sm ${story === nextStory ? "" : "btn--ghost"}" data-story="${story.id}">${isRead(story) ? "✔" : "📖"} ${escapeHtml(story.title)}</button>`).join("")}</div>` : ""}
         <div class="form__actions test-actions">
           ${list.custom && !s.total
             ? `<p class="card__meta">Nenhuma palavra ainda. Salve as que aparecerem nos seus vídeos.</p>`
-            : `<button class="btn" data-study="${list.id}" ${queue ? "" : "disabled"}>${queue ? `Estudar (${queue})` : "Nada para hoje ✔"}</button>
+            : `<button class="btn ${readFirst ? "btn--ghost" : ""}" data-study="${list.id}" ${queue ? "" : "disabled"}>${queue ? `Estudar (${queue})` : "Nada para hoje ✔"}</button>
                <button class="btn btn--ghost" data-see="${list.id}">Ver a lista</button>`}
           ${list.custom ? `<button class="btn btn--ghost" id="vocab-add">+ Adicionar palavra</button>` : ""}
         </div>
@@ -152,7 +156,7 @@ function renderLists() {
     }).join("")}</div>`;
 
   vocabRoot().querySelectorAll("[data-study]").forEach((b) =>
-    b.addEventListener("click", () => startRound(findList(b.dataset.study))));
+    b.addEventListener("click", () => openCards(findList(b.dataset.study))));
   vocabRoot().querySelectorAll("[data-story]").forEach((b) =>
     b.addEventListener("click", () => startStory(STORIES.find((s) => s.id === b.dataset.story))));
   vocabRoot().querySelectorAll("[data-see]").forEach((b) =>
@@ -286,6 +290,26 @@ function renderAddForm(fromLessonId) {
     saved.textContent = `✔ "${en}" salva. Total: ${vocabData.vocabCustom.length}.`;
     form.elements.en.focus();
   });
+}
+
+// Se os cartões novos são de uma história que você não leu, oferece a história antes
+function openCards(list) {
+  const next = storyToReadFirst(vocabData, buildQueue(vocabData, list));
+  if (!next) return startRound(list);
+  vocabRoot().innerHTML = `
+    <section class="card story">
+      <h2 class="card__title">📖 Leia a história primeiro</h2>
+      <p class="story__help">Os próximos cartões novos vêm de <strong lang="en">${escapeHtml(next.title)}</strong>.
+        Com a história na cabeça, você lembra da situação e não precisa decorar frase solta.</p>
+      <div class="form__actions">
+        <button class="btn" id="gate-story">Ler a história</button>
+        <button class="btn btn--ghost" id="gate-skip">Estudar sem ler</button>
+        <button class="btn btn--ghost" id="gate-back">Voltar</button>
+      </div>
+    </section>`;
+  document.querySelector("#gate-story").addEventListener("click", () => startStory(next));
+  document.querySelector("#gate-skip").addEventListener("click", () => startRound(list));
+  document.querySelector("#gate-back").addEventListener("click", renderLists);
 }
 
 function startRound(list) {

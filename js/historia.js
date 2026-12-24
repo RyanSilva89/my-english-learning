@@ -11,9 +11,26 @@ let story = null; // { data: história, qi: pergunta atual, bi: frase atual, ok,
 
 const storiesOfList = (listId) => STORIES.filter((s) => s.listId === listId);
 
+const storyOfCard = (itemId) => STORIES.find((s) => s.lines.some((l) => l[3] === itemId));
+const isStoryRead = (data, s) => Boolean(data.storiesDone?.[s.id]);
+
+// Ordem dos cartões novos: histórias lidas, depois as não lidas (uma por vez), depois os sem história
+function storyOrder(data, itemId) {
+  const s = storyOfCard(itemId);
+  if (!s) return 2 * STORIES.length;
+  return STORIES.indexOf(s) + (isStoryRead(data, s) ? 0 : STORIES.length);
+}
+
+// História que ainda falta ler para os cartões novos desta fila (ou undefined)
+function storyToReadFirst(data, queue) {
+  const item = queue.find((i) => !reviewOf(data, i.id) && storyOfCard(i.id) && !isStoryRead(data, storyOfCard(i.id)));
+  return item && storyOfCard(item.id);
+}
+
 // O que veio logo ANTES desta frase na história: ajuda a lembrar da situação ao virar o cartão
 function storyLineOf(itemId) {
   for (const s of STORIES) {
+    if (!isStoryRead(vocabData, s)) continue; // só faz sentido se você já leu
     const i = s.lines.findIndex((l) => l[3] === itemId);
     if (i > 0) return { speaker: s.lines[i - 1][0], text: s.lines[i - 1][1] };
   }
