@@ -173,6 +173,73 @@ function renderWriting(data, lesson) {
   });
 }
 
+/* ---------- Perguntas da aula (professor no Gemini) ----------
+   O site não conversa com o Gemini: ele só copia o pedido e abre a página.
+   Assim não precisa de chave de acesso, que ficaria visível no código. */
+
+const TEACHER_DEFAULT_URL = "https://gemini.google.com/app";
+
+// Só aceita endereço do Gemini, para o botão nunca abrir outro site
+function isGeminiUrl(text) {
+  try {
+    const u = new URL(text);
+    return u.protocol === "https:" && u.hostname === "gemini.google.com";
+  } catch {
+    return false;
+  }
+}
+
+function teacherMessage(lesson, videoId) {
+  return `Quero praticar com este vídeo: https://www.youtube.com/watch?v=${videoId}\n` +
+    `Faça 5 perguntas simples em inglês (nível ${lesson.level}) e não mostre as respostas. Espere eu responder e depois corrija.`;
+}
+
+function renderTeacher(data, lesson) {
+  const videoId = getYouTubeId(lesson.youtubeUrl);
+  if (!videoId) return; // o Gemini não consegue ver aulas de outros sites
+  const card = document.querySelector("#perguntas");
+  const message = document.querySelector("#teacher-message");
+  const open = document.querySelector("#teacher-open");
+  const hint = document.querySelector("#teacher-hint");
+  const form = document.querySelector("#teacher-form");
+  const saved = document.querySelector("#teacher-saved");
+
+  const teacherUrl = () => (isGeminiUrl(data.profile.teacherUrl) ? data.profile.teacherUrl : TEACHER_DEFAULT_URL);
+  message.value = teacherMessage(lesson, videoId);
+  open.href = teacherUrl();
+  form.elements.url.value = data.profile.teacherUrl || "";
+  card.hidden = false;
+
+  open.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(message.value);
+      hint.textContent = "Pedido copiado! Cole na conversa do Gemini (Ctrl + V).";
+    } catch {
+      // Alguns navegadores bloqueiam o clipboard: tenta o jeito antigo, com o texto selecionado
+      message.select();
+      hint.textContent = document.execCommand("copy")
+        ? "Pedido copiado! Cole na conversa do Gemini (Ctrl + V)."
+        : "Não consegui copiar sozinho. Copie o texto acima e cole no Gemini.";
+    }
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const url = form.elements.url.value.trim();
+    if (url && !isGeminiUrl(url)) {
+      saved.textContent = "Use um link que comece com https://gemini.google.com/";
+      return form.elements.url.focus();
+    }
+    data.profile.teacherUrl = url; // vazio = volta para a página inicial do Gemini
+    saveData(data);
+    open.href = teacherUrl();
+    saved.textContent = url ? "Link salvo." : "Link removido.";
+  });
+
+  // Veio do Dashboard ("Responder perguntas")? O cartão nasce escondido, então a rolagem é feita aqui.
+  if (location.hash === "#perguntas") card.scrollIntoView();
+}
+
 /* ---------- Materiais da aula ---------- */
 
 function renderMaterials(data, lessonId) {
@@ -308,4 +375,5 @@ function initLessonPage(data) {
   renderNotes(data, lesson.id);
   renderWriting(data, lesson);
   renderMaterials(data, lesson.id);
+  renderTeacher(data, lesson);
 }

@@ -162,5 +162,42 @@ const STARTER_LESSONS = [
     description: "Tour pela casa aprendendo o vocabulário dos cômodos e objetos." },
   { title: "Vlog: Learn English While Baking Cookies", category: "Vocabulary", level: "B1", durationMin: 8,
     youtubeUrl: "https://www.youtube.com/watch?v=iUDfTbBg1bc",
-    description: "Receita na cozinha ensinando vocabulário de comida e preparo." }
+    description: "Receita na cozinha ensinando vocabulário de comida e preparo." },
+
+  // Vocabulary: trabalho, compras, saúde, casa e programação (duração conferida no YouTube)
+  { title: "Na fábrica: vocabulário de trabalho (In the factory)", category: "Vocabulary", level: "A2", durationMin: 4,
+    youtubeUrl: "https://www.youtube.com/watch?v=Ou3SSWflBec",
+    description: "Um falante britânico conta como é trabalhar em uma fábrica." },
+  { title: "Health and Safety Tools: equipamentos de segurança", category: "Vocabulary", level: "A1", durationMin: 2,
+    youtubeUrl: "https://www.youtube.com/watch?v=JuyQkO8SAHw",
+    description: "Luvas, protetor de ouvido, extintor e outros itens, com imagem e pronúncia." },
+  { title: "English at the Supermarket: Easy Conversations", category: "Vocabulary", level: "A1", durationMin: 8,
+    youtubeUrl: "https://www.youtube.com/watch?v=IGDBCk4tGHw",
+    description: "Conversas fáceis sobre ir ao mercado e comprar comida e roupas." },
+  { title: "Clothes Shopping: 26 Words and Phrases (BBC)", category: "Vocabulary", level: "A2", durationMin: 10,
+    youtubeUrl: "https://www.youtube.com/watch?v=v9aRRuovJFQ",
+    description: "Palavras e frases para comprar roupas, da BBC Learning English." },
+  { title: "English at the Doctor Clinic", category: "Vocabulary", level: "A2", durationMin: 17,
+    youtubeUrl: "https://www.youtube.com/watch?v=Wl0xwSKIXxg",
+    description: "Inglês para uma consulta médica: dizer o que você sente." },
+  { title: "100 Everyday Home Words", category: "Vocabulary", level: "A1", durationMin: 24,
+    youtubeUrl: "https://www.youtube.com/watch?v=GTNc0d3Gg_I",
+    description: "100 palavras de objetos da casa, para iniciantes." },
+  { title: "English Office and Job Vocabulary", category: "Vocabulary", level: "A2", durationMin: 15,
+    youtubeUrl: "https://www.youtube.com/watch?v=Tie9Rpqkooc",
+    description: "Bob, o canadense, ensina palavras de escritório e de trabalho." },
+  { title: "English for Devs: Must-Know Vocabulary", category: "Vocabulary", level: "B1", durationMin: 6,
+    youtubeUrl: "https://www.youtube.com/watch?v=0duanS8eLyU",
+    description: "Vocabulário essencial para desenvolvedores e web designers." },
+  { title: "8 Key Tech Phrases for Describing Software", category: "Vocabulary", level: "B1", durationMin: 12,
+    youtubeUrl: "https://www.youtube.com/watch?v=nkhMzHAzVNg",
+    description: "Frases para descrever um software." },
+  { title: "IT Job Interview: English for Developers", category: "Vocabulary", level: "B1", durationMin: 6,
+    youtubeUrl: "https://www.youtube.com/watch?v=aZwi0Ab79w4",
+    description: "Vocabulário e frases para entrevista de emprego em TI." },
+
+  // Listening: vlog em inglês fácil, bom para as "Perguntas da aula"
+  { title: "REAL English in New York City! (Jayden Lamb)", category: "Listening", level: "A2", durationMin: 24,
+    youtubeUrl: "https://www.youtube.com/watch?v=APKIcO4Uk6U",
+    description: "Passeio por Nova York em inglês simples: comida, clima, parques e prédios." }
 ];

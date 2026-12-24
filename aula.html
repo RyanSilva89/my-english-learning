@@ -89,6 +89,28 @@
             </form>
           </section>
 
+          <!-- ===== Perguntas da aula (feitas pelo Gemini) ===== -->
+          <section class="card teacher" id="perguntas" aria-labelledby="teacher-title" hidden>
+            <header class="card__header">
+              <h2 id="teacher-title" class="card__title">💬 Perguntas da aula</h2>
+              <p class="card__meta">Sugestão para depois do vídeo</p>
+            </header>
+            <p>O professor no Gemini faz 5 perguntas sobre este vídeo e corrige suas respostas. O botão copia o pedido abaixo: é só colar na conversa.</p>
+            <label class="visually-hidden" for="teacher-message">Pedido para o professor</label>
+            <textarea id="teacher-message" rows="3" readonly></textarea>
+            <a class="btn" id="teacher-open" target="_blank" rel="noopener">Copiar pedido e abrir o Gemini ↗</a>
+            <p class="form__hint" id="teacher-hint" role="status">Não lembra a palavra em inglês? Responda em português: o professor mostra quais palavras aprender.</p>
+            <details>
+              <summary>Usar o link do meu professor</summary>
+              <form id="teacher-form" class="form" novalidate>
+                <label for="teacher-url">Link do seu notebook no Gemini (fica salvo só neste aparelho)</label>
+                <input id="teacher-url" name="url" type="url" placeholder="https://gemini.google.com/notebook/...">
+                <button type="submit" class="btn btn--ghost btn--sm">Salvar link</button>
+                <p class="form__hint" id="teacher-saved" role="status"></p>
+              </form>
+            </details>
+          </section>
+
           <!-- ===== Anotações ===== -->
           <section class="card notes" aria-labelledby="notes-title">
             <header class="card__header">

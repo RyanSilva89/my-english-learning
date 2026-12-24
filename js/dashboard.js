@@ -152,7 +152,11 @@ function renderNextLesson(lesson) {
   setField("next-category", lesson.category);
   setField("next-title", lesson.title);
   setField("next-meta", `Nível ${lesson.level} · ${lesson.durationMin} min`);
-  document.querySelector("#next-link").href = `aula.html?id=${encodeURIComponent(lesson.id)}`;
+  const page = `aula.html?id=${encodeURIComponent(lesson.id)}`;
+  document.querySelector("#next-link").href = page;
+  // As perguntas são sobre o vídeo: só sugere quando a aula é do YouTube
+  document.querySelector("#next-tip").hidden = !/youtu\.?be/.test(lesson.youtubeUrl || "");
+  document.querySelector("#next-questions").href = `${page}#perguntas`;
 }
 
 // Um item da lista. "strong" entra como texto puro (o título é digitado pelo usuário).

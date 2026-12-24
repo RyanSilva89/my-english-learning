@@ -710,3 +710,17 @@ button.btn { border: none; cursor: pointer; }
 .test-builder { margin-bottom: 16px; }
 .test-builder .btn { align-self: flex-start; }
 .test-builder .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Perguntas da aula (professor no Gemini) */
+.next__tip { margin-top: 16px; }
+.teacher { grid-column: 1 / -1; } /* linha inteira, entre o vídeo e as anotações */
+.teacher > * + * { margin-top: 16px; }
+.teacher > .btn { display: inline-block; }
+.teacher textarea, .teacher input {
+  width: 100%; padding: 10px 12px; color: inherit;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+}
+.teacher textarea { min-height: 110px; resize: vertical; }
+.teacher textarea:focus-visible, .teacher input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.teacher summary { cursor: pointer; }
+.teacher details .form { margin-top: 12px; }
