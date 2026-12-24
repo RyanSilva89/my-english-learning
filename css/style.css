@@ -704,3 +704,9 @@ button.btn { border: none; cursor: pointer; }
 .fix-list { display: flex; flex-direction: column; gap: 20px; margin-top: 16px; list-style: none; }
 .fix-list .fix { margin: 8px 0 0; }
 .fix + .card__meta { margin-bottom: 16px; }
+
+/* Teste de nível: escuta e montar frases */
+.test-listen { align-items: center; margin-bottom: 16px; }
+.test-builder { margin-bottom: 16px; }
+.test-builder .btn { align-self: flex-start; }
+.test-builder .btn:disabled { opacity: .5; cursor: not-allowed; }

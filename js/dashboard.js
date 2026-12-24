@@ -20,6 +20,7 @@ function calcStats(data) {
   return {
     level: data.profile.level,
     lastTestDate: tests.length ? tests[tests.length - 1].date : null,
+    lastTestIsOld: tests.length > 0 && !tests[tests.length - 1].v, // versão antiga do teste (ver nivel.js)
     done,
     total,
     pending: total - done,
@@ -105,7 +106,7 @@ function renderStats(stats) {
   if (stats.lastTestDate) {
     const [y, m, d] = stats.lastTestDate.split("-");
     document.querySelector("#level-hint").innerHTML =
-      `pelo teste de ${d}/${m}/${y} · <a href="teste.html">refazer</a>`;
+      `${stats.lastTestIsOld ? "teste antigo, pode estar alto" : `pelo teste de ${d}/${m}/${y}`} · <a href="teste.html">refazer</a>`;
   }
   setField("done", stats.done);
   setField("done-hint", `de ${stats.total} cadastradas`);

@@ -1,8 +1,8 @@
 /* =========================================================
-   nivel-perguntas.js — banco de perguntas do Teste de nível
-   6 perguntas por nível (A1 → C1): 3 de gramática, 2 de vocabulário
-   e 1 de leitura. "answer" é o índice da opção certa em "options"
-   (a ordem das opções é embaralhada na tela).
+   nivel-perguntas.js — 30 perguntas usadas no Treinar (treino.js)
+   Eram do teste de nível antigo. O teste atual usa o teste-banco.js,
+   para você não treinar com as mesmas perguntas do teste.
+   "answer" é o índice da opção certa em "options".
    ========================================================= */
 
 const LEVEL_TEST_LEVELS = ["A1", "A2", "B1", "B2", "C1"];
