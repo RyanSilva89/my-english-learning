@@ -89,6 +89,25 @@
             </form>
           </section>
 
+          <!-- ===== Anotações ===== -->
+          <section class="card notes" aria-labelledby="notes-title">
+            <header class="card__header">
+              <h2 id="notes-title" class="card__title">Anotações</h2>
+              <p class="card__meta" data-field="notes-count">0 nota(s)</p>
+            </header>
+
+            <form id="note-form" class="form">
+              <label class="visually-hidden" for="note-text">Nova anotação</label>
+              <textarea id="note-text" name="text" rows="3" maxlength="1000"
+                placeholder="Ex.: 'have been' + verbo -ing = ação que começou no passado e continua"></textarea>
+              <button type="submit" class="btn">Salvar anotação</button>
+              <p class="form__hint">Dica: Ctrl + Enter também salva.</p>
+            </form>
+
+            <ul class="note-list" id="note-list"></ul>
+            <p class="empty" id="notes-empty">Nenhuma anotação ainda.</p>
+          </section>
+
           <!-- ===== Materiais da aula ===== -->
           <section class="card materials" aria-labelledby="materials-title">
             <header class="card__header">
@@ -113,25 +132,6 @@
 
             <ul class="material-list" id="material-list"></ul>
             <p class="empty" id="materials-empty">Nenhum material ainda. Adicione links de PDF, exercícios ou artigos.</p>
-          </section>
-
-          <!-- ===== Anotações ===== -->
-          <section class="card notes" aria-labelledby="notes-title">
-            <header class="card__header">
-              <h2 id="notes-title" class="card__title">Anotações</h2>
-              <p class="card__meta" data-field="notes-count">0 nota(s)</p>
-            </header>
-
-            <form id="note-form" class="form">
-              <label class="visually-hidden" for="note-text">Nova anotação</label>
-              <textarea id="note-text" name="text" rows="3" maxlength="1000"
-                placeholder="Ex.: 'have been' + verbo -ing = ação que começou no passado e continua"></textarea>
-              <button type="submit" class="btn">Salvar anotação</button>
-              <p class="form__hint">Dica: Ctrl + Enter também salva.</p>
-            </form>
-
-            <ul class="note-list" id="note-list"></ul>
-            <p class="empty" id="notes-empty">Nenhuma anotação ainda.</p>
           </section>
         </div>
       </div>

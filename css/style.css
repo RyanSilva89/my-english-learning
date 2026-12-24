@@ -337,13 +337,15 @@ button.btn { border: none; cursor: pointer; }
 .empty a { color: var(--primary); }
 
 /* Anotações */
-.notes textarea {
+.notes textarea, .writing textarea {
   width: 100%; resize: vertical;
   background: var(--bg); color: var(--text);
   border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 10px 12px;
 }
-.notes textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.notes textarea { min-height: 220px; line-height: 1.6; } /* cabe uma anotação inteira sem rolar */
+.writing textarea { min-height: 140px; }
+.notes textarea:focus-visible, .writing textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .form__hint { color: var(--text-muted); font-size: .75rem; }
 
 /* Desafio de escrita */
