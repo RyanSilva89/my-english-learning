@@ -53,6 +53,30 @@ function findNextLesson(lessons) {
   );
 }
 
+const MAX_IN_PROGRESS = 2; // aulas em andamento no cartão de recentes
+const MAX_RECENT = 4;      // atividades com data no cartão de recentes
+
+// Junta aulas concluídas e respostas (teste + treino, somadas por dia), da mais nova para a mais antiga
+function calcRecent(data) {
+  const lessons = data.sessions.map((s) => ({
+    type: "lesson",
+    date: s.date,
+    minutes: s.minutes,
+    title: data.lessons.find((l) => l.id === s.lessonId)?.title || s.category
+  }));
+
+  const byDay = {};
+  (data.answerLog || []).forEach((a) => {
+    byDay[a.date] ??= { type: "answers", date: a.date, total: 0, correct: 0 };
+    byDay[a.date].total++;
+    if (a.correct) byDay[a.date].correct++;
+  });
+
+  return [...lessons, ...Object.values(byDay)]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, MAX_RECENT);
+}
+
 function formatHours(hours) {
   if (hours === 0) return "0h";
   if (hours < 1) return `${Math.round(hours * 60)}min`;
@@ -130,29 +154,50 @@ function renderNextLesson(lesson) {
   document.querySelector("#next-link").href = `aula.html?id=${encodeURIComponent(lesson.id)}`;
 }
 
+// Um item da lista. "strong" entra como texto puro (o título é digitado pelo usuário).
+function createRecentItem(before, strong, after) {
+  const li = document.createElement("li");
+  li.className = "timeline__item";
+  const text = document.createElement("p");
+  text.className = "timeline__text";
+  const bold = document.createElement("strong");
+  bold.textContent = strong;
+  text.append(before, bold, after);
+  li.append(text);
+  return li;
+}
+
 function renderRecent(data) {
   const list = document.querySelector("#recent-list");
   const empty = document.querySelector("#recent-empty");
-
-  const lessonTitle = (id) => data.lessons.find((l) => l.id === id)?.title;
-
-  const items = [...data.sessions]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 4);
+  const inProgress = data.lessons.filter((l) => l.status === "in-progress").slice(0, MAX_IN_PROGRESS);
+  const activities = calcRecent(data);
 
   list.innerHTML = "";
-  empty.hidden = items.length > 0;
+  empty.hidden = inProgress.length + activities.length > 0;
 
-  items.forEach((s) => {
-    const li = document.createElement("li");
-    li.className = "timeline__item";
-    li.innerHTML = `<p class="timeline__text">Estudou <strong></strong> por ${s.minutes} min</p>
-                    <time class="timeline__date"></time>`;
-    li.querySelector("strong").textContent = lessonTitle(s.lessonId) || s.category;
-    const time = li.querySelector("time");
-    time.dateTime = s.date;
-    time.textContent = formatRelativeDate(s.date);
-    list.appendChild(li);
+  inProgress.forEach((lesson) => {
+    const li = createRecentItem("Assistindo ", lesson.title, "");
+    li.classList.add("timeline__item--active");
+    const link = document.createElement("a");
+    link.className = "btn btn--sm";
+    link.href = `aula.html?id=${encodeURIComponent(lesson.id)}`;
+    link.textContent = "Continuar";
+    link.setAttribute("aria-label", `Continuar ${lesson.title}`);
+    li.append(link);
+    list.append(li);
+  });
+
+  activities.forEach((a) => {
+    const li = a.type === "lesson"
+      ? createRecentItem("Estudou ", a.title, ` por ${a.minutes} min`)
+      : createRecentItem("Respondeu ", `${a.total} ${a.total === 1 ? "pergunta" : "perguntas"}`, ` · ${a.correct} de ${a.total} certas`);
+    const time = document.createElement("time");
+    time.className = "timeline__date";
+    time.dateTime = a.date;
+    time.textContent = formatRelativeDate(a.date);
+    li.append(time);
+    list.append(li);
   });
 }
 

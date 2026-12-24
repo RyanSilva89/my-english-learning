@@ -209,6 +209,8 @@ ul, ol { list-style: none; }
   padding-left: 16px;
   border-left: 2px solid var(--border);
 }
+.timeline__item--active { border-left-color: var(--primary); }
+.timeline__item--active .btn { display: inline-block; margin-top: 8px; }
 .timeline__text { font-size: .9rem; }
 .timeline__date { color: var(--text-muted); font-size: .75rem; }
 
