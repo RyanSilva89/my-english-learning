@@ -72,6 +72,7 @@ function deleteLesson(data, id) {
   data.lessons = data.lessons.filter((l) => l.id !== id);
   data.sessions = data.sessions.filter((s) => !(s.lessonId === id && s.auto));
   data.notes = data.notes.filter((n) => n.lessonId !== id); // anotações vão junto
+  saveTeacherDrafts(id, {}); // rascunhos também
 }
 
 /* Importa as aulas sugeridas (starter-lessons.js) como Pendentes.
@@ -118,6 +119,27 @@ function saveWriting(data, lessonId, prompt, text) {
   const lesson = data.lessons.find((l) => l.id === lessonId);
   if (!lesson) return;
   lesson.writing = { prompt, text, updatedAt: new Date().toISOString() };
+}
+
+/* ---------- Rascunhos do pedido ao professor ----------
+   Ficam em uma chave separada: salvar a cada letra não mexe no seu progresso.
+   { [id da aula]: { [id do pedido]: texto } } */
+
+const DRAFTS_KEY = "mel-teacher-drafts";
+
+function readAllDrafts() {
+  try { return JSON.parse(localStorage.getItem(DRAFTS_KEY)) || {}; } catch { return {}; }
+}
+
+function loadTeacherDrafts(lessonId) {
+  return readAllDrafts()[lessonId] || {};
+}
+
+function saveTeacherDrafts(lessonId, drafts) {
+  const all = readAllDrafts();
+  if (Object.keys(drafts).length) all[lessonId] = drafts;
+  else delete all[lessonId];
+  localStorage.setItem(DRAFTS_KEY, JSON.stringify(all));
 }
 
 /* ---------- Materiais da aula (V3.2) ----------
@@ -202,6 +224,7 @@ function seedDemoData() {
 
 function resetData() {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(DRAFTS_KEY);
   location.reload();
 }
 

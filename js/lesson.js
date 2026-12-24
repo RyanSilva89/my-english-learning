@@ -220,11 +220,10 @@ function renderTeacher(data, lesson) {
 
   const teacherUrl = () => (isGeminiUrl(data.profile.teacherUrl) ? data.profile.teacherUrl : TEACHER_DEFAULT_URL);
 
-  // Cada pedido guarda o que você editou enquanto a página está aberta: trocar de botão não apaga nada
-  const drafts = {};
+  // Cada pedido guarda o que você editou, mesmo depois de fechar o navegador (rascunhos em data.js)
+  const drafts = loadTeacherDrafts(lesson.id);
   let current = null;
   const choose = (request) => {
-    if (current) drafts[current.id] = message.value;
     current = request;
     message.value = drafts[request.id] ?? teacherMessage(request, lesson, videoId);
     options.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.request === request.id)));
@@ -242,6 +241,13 @@ function renderTeacher(data, lesson) {
       message.setSelectionRange(message.value.length, message.value.length);
     });
     options.append(button);
+  });
+  // Texto igual ao original ou vazio não é rascunho: o pedido volta ao padrão
+  message.addEventListener("input", () => {
+    const text = message.value;
+    if (!text.trim() || text === teacherMessage(current, lesson, videoId)) delete drafts[current.id];
+    else drafts[current.id] = text;
+    saveTeacherDrafts(lesson.id, drafts);
   });
   choose(TEACHER_REQUESTS[0]);
 
@@ -414,5 +420,7 @@ function initLessonPage(data) {
   renderNotes(data, lesson.id);
   renderWriting(data, lesson);
   renderMaterials(data, lesson.id);
+  renderMiniQuiz(data, lesson);
+  if (getYouTubeId(lesson.youtubeUrl)) renderResultCard(data, lesson);
   renderTeacher(data, lesson);
 }

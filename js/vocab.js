@@ -55,7 +55,7 @@ function buildQueue(data, list) {
   const due = list.items.filter((i) => { const r = reviewOf(data, i.id); return r && r.due <= today; });
   const freeNew = Math.max(0, NEW_PER_DAY - newStartedToday(data, list.id));
   const fresh = list.items.filter((i) => !reviewOf(data, i.id))
-    .sort((a, b) => storyOrder(data, a.id) - storyOrder(data, b.id)) // historia.js
+    .sort((a, b) => !!b.custom - !!a.custom || storyOrder(data, a.id) - storyOrder(data, b.id)) // historia.js
     .slice(0, freeNew);
   return [...shuffle(due), ...fresh];
 }
@@ -76,10 +76,15 @@ function grade(data, list, item, correct) {
 }
 
 /* ---------- 2. Minhas palavras (o que você salva dos vídeos) ----------
-   data.vocabCustom = [{ id, en, pt, lessonId, createdAt }]
-   Vira uma lista igual às outras, com a mesma revisão em cartões. */
+   data.vocabCustom = [{ id, en, pt, lessonId, createdAt, listId?, group?, example? }]
+   Vira uma lista igual às outras, com a mesma revisão em cartões.
+   Com listId (veio do professor, resultado.js), a palavra entra na lista daquele tema. */
 
 const CUSTOM_LIST_ID = "minhas";
+
+const customItems = (listId) => (vocabData.vocabCustom || [])
+  .filter((w) => (VOCAB_LISTS.some((l) => l.id === w.listId) ? w.listId : "") === listId)
+  .map((w) => ({ id: w.id, en: w.en, pt: w.pt, lessonId: w.lessonId, group: w.group, example: w.example, custom: true }));
 
 function customList() {
   return {
@@ -87,11 +92,15 @@ function customList() {
     name: "⭐ Minhas palavras",
     description: "O que você salvou dos vídeos e das aulas",
     custom: true,
-    items: (vocabData.vocabCustom || []).map((w) => ({ id: w.id, en: w.en, pt: w.pt, lessonId: w.lessonId }))
+    items: customItems("")
   };
 }
 
-const allLists = () => [...VOCAB_LISTS, customList()];
+// As suas palavras vêm primeiro: são as que você acabou de ver no vídeo
+const allLists = () => [
+  ...VOCAB_LISTS.map((l) => ({ ...l, items: [...customItems(l.id), ...l.items] })),
+  customList()
+];
 const findList = (id) => allLists().find((l) => l.id === id);
 
 /* ---------- 3. Desenho ---------- */
@@ -203,10 +212,10 @@ function renderFullList(list) {
         return `<li class="vocab-row">
           <button class="vocab-speak" data-speak="${item.id}" aria-label="Ouvir">🔊</button>
           <span class="vocab-row__en">${escapeHtml(item.en)}</span>
-          <span class="vocab-row__pt">${escapeHtml(item.pt)}${list.custom && lessonTitle(item.lessonId) ? `<small class="vocab-row__from">de: ${escapeHtml(lessonTitle(item.lessonId))}</small>` : ""}</span>
+          <span class="vocab-row__pt">${escapeHtml(item.pt)}${item.example ? `<small class="vocab-row__from" lang="en">${escapeHtml(item.example)}</small>` : ""}${lessonTitle(item.lessonId) ? `<small class="vocab-row__from">de: ${escapeHtml(lessonTitle(item.lessonId))}</small>` : ""}${list.custom && item.group ? `<small class="vocab-row__from">📂 ${escapeHtml(item.group)}</small>` : ""}</span>
           <span class="vocab-row__end">
             <span class="tag ${status === "domina" ? "" : "tag--muted"}">${status}</span>
-            ${list.custom ? `<button class="btn btn--danger btn--sm" data-delete="${item.id}">Excluir</button>` : ""}
+            ${item.custom ? `<button class="btn btn--danger btn--sm" data-delete="${item.id}">Excluir</button>` : ""}
           </span>
         </li>`;
       }).join("")}</ul>
@@ -222,7 +231,7 @@ function renderFullList(list) {
       if (vocabData.vocabErrors) delete vocabData.vocabErrors[item.id];
       delete vocabData.vocabReview[item.id]; // a agenda de revisão vai junto
       saveData(vocabData);
-      renderFullList(customList());
+      renderFullList(findList(list.id));
     }));
 }
 
@@ -279,7 +288,7 @@ function renderAddForm(fromLessonId) {
     if (!en || !pt) { error.textContent = "Preencha o inglês e o português."; return; }
     if (!vocabData.vocabCustom) vocabData.vocabCustom = [];
     const repeated = vocabData.vocabCustom.some((w) => w.en.toLowerCase() === en.toLowerCase());
-    if (repeated) { error.hidden = false; error.textContent = "Essa já está em Minhas palavras."; return; }
+    if (repeated) { error.hidden = false; error.textContent = "Você já salvou essa palavra."; return; }
     vocabData.vocabCustom.push({ id: generateId(CUSTOM_LIST_ID), en, pt, lessonId: form.elements.lessonId.value || null, createdAt: new Date().toISOString() });
     saveData(vocabData);
     // Fica no formulário para salvar várias seguidas (mantém a aula escolhida)
