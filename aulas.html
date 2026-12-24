@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Minhas aulas · My English Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="lessons">
+  <div class="layout">
+
+    <aside class="sidebar" aria-label="Menu principal">
+      <a href="index.html" class="brand">
+        <span class="brand__logo" aria-hidden="true">EN</span>
+        <span class="brand__name">My English<br><small>Learning</small></span>
+      </a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link"><span class="nav__icon" aria-hidden="true">▦</span><span class="nav__text">Dashboard</span></a></li>
+          <li><a href="aulas.html" class="nav__link is-active" aria-current="page"><span class="nav__icon" aria-hidden="true">▶</span><span class="nav__text">Minhas aulas</span></a></li>
+          <li><a href="trilhas.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◈</span><span class="nav__text">Trilhas</span></a></li>
+          <li><a href="historico.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◷</span><span class="nav__text">Histórico</span></a></li>
+          <li><a href="caderno.html" class="nav__link"><span class="nav__icon" aria-hidden="true">✎</span><span class="nav__text">Meu caderno</span></a></li>
+          <li><a href="estatisticas.html" class="nav__link"><span class="nav__icon" aria-hidden="true">▤</span><span class="nav__text">Estatísticas</span></a></li>
+          <li><a href="gerador.html" class="nav__link"><span class="nav__icon" aria-hidden="true">✦</span><span class="nav__text">Gerador</span></a></li>
+          <li><a href="teste.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◎</span><span class="nav__text">Teste de nível</span></a></li>
+          <li><a href="treino.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◉</span><span class="nav__text">Treinar</span></a></li>
+          <li><a href="vocabulario.html" class="nav__link"><span class="nav__icon" aria-hidden="true">Aa</span><span class="nav__text">Vocabulário</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="page-header__eyebrow">Minhas aulas</p>
+          <h1 class="page-header__title">Organize suas aulas</h1>
+          <p class="page-header__subtitle">Cadastre aulas do YouTube, separe por trilha e acompanhe o status.</p>
+        </div>
+        <a href="nova-aula.html" class="btn" id="new-lesson-link">+ Nova aula</a>
+      </header>
+
+      <div>
+<!-- ===== Lista com filtros ===== -->
+        <section class="card" aria-labelledby="list-title">
+          <header class="card__header">
+            <h2 id="list-title" class="card__title">Aulas cadastradas</h2>
+            <p class="card__meta" data-field="lesson-count">0 aulas</p>
+          </header>
+
+          <div class="filters" role="search">
+            <label class="visually-hidden" for="filter-category">Filtrar por trilha</label>
+            <select id="filter-category"><option value="">Todas as trilhas</option></select>
+            <label class="visually-hidden" for="filter-status">Filtrar por status</label>
+            <select id="filter-status"><option value="">Todos os status</option></select>
+          </div>
+
+          <ul class="lesson-list" id="lesson-list"><!-- preenchido pelo lessons.js --></ul>
+          <p class="empty" id="lesson-empty">Nenhuma aula encontrada.</p>
+
+          <div class="starter">
+            <p class="card__meta">Quer começar rápido? Adicione 12 aulas do YouTube, 2 por trilha.</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="import-starter">+ Adicionar aulas sugeridas</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/starter-lessons.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gerador de exercícios · My English Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="generator">
+  <div class="layout">
+
+    <aside class="sidebar" aria-label="Menu principal">
+      <a href="index.html" class="brand">
+        <span class="brand__logo" aria-hidden="true">EN</span>
+        <span class="brand__name">My English<br><small>Learning</small></span>
+      </a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link"><span class="nav__icon" aria-hidden="true">▦</span><span class="nav__text">Dashboard</span></a></li>
+          <li><a href="aulas.html" class="nav__link"><span class="nav__icon" aria-hidden="true">▶</span><span class="nav__text">Minhas aulas</span></a></li>
+          <li><a href="trilhas.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◈</span><span class="nav__text">Trilhas</span></a></li>
+          <li><a href="historico.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◷</span><span class="nav__text">Histórico</span></a></li>
+          <li><a href="caderno.html" class="nav__link"><span class="nav__icon" aria-hidden="true">✎</span><span class="nav__text">Meu caderno</span></a></li>
+          <li><a href="estatisticas.html" class="nav__link"><span class="nav__icon" aria-hidden="true">▤</span><span class="nav__text">Estatísticas</span></a></li>
+          <li><a href="gerador.html" class="nav__link is-active" aria-current="page"><span class="nav__icon" aria-hidden="true">✦</span><span class="nav__text">Gerador</span></a></li>
+          <li><a href="teste.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◎</span><span class="nav__text">Teste de nível</span></a></li>
+          <li><a href="treino.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◉</span><span class="nav__text">Treinar</span></a></li>
+          <li><a href="vocabulario.html" class="nav__link"><span class="nav__icon" aria-hidden="true">Aa</span><span class="nav__text">Vocabulário</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="page-header__eyebrow">Gerador de exercícios</p>
+          <h1 class="page-header__title">Exercícios a partir do seu material</h1>
+          <p class="page-header__subtitle">Cole um texto em inglês (ou envie um .txt) e gere vocabulário, lacunas e perguntas. Tudo acontece no seu navegador — nada é enviado para fora.</p>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="gen-input-title">
+        <header class="card__header">
+          <h2 id="gen-input-title" class="card__title">Seu texto</h2>
+        </header>
+        <form id="gen-form" class="form">
+          <div class="field">
+            <label class="visually-hidden" for="gen-input">Texto em inglês</label>
+            <textarea id="gen-input" rows="8" placeholder="Cole aqui um texto em inglês (artigo, transcrição da aula, página do livro...)."></textarea>
+          </div>
+          <div class="gen-actions">
+            <button type="submit" class="btn">Gerar exercícios</button>
+            <label class="btn btn--ghost gen-file-label">
+              Enviar .txt ou .pdf
+              <input type="file" id="gen-file" accept=".txt,.pdf,text/plain,application/pdf" hidden>
+            </label>
+          </div>
+          <p class="form__hint" id="gen-file-status" hidden></p>
+          <p class="form__error" id="gen-warning" hidden>Cole um texto um pouco maior (pelo menos ~20 palavras) para gerar bons exercícios.</p>
+        </form>
+      </section>
+
+      <div id="gen-results" hidden>
+        <!-- Vocabulário -->
+        <section class="card" aria-labelledby="gen-vocab-title">
+          <header class="card__header">
+            <h2 id="gen-vocab-title" class="card__title">📋 Vocabulário</h2>
+            <p class="card__meta">Palavras-chave para estudar</p>
+          </header>
+          <ul class="gen-vocab" id="gen-vocab"></ul>
+        </section>
+
+        <!-- Complete as lacunas -->
+        <section class="card" aria-labelledby="gen-cloze-title">
+          <header class="card__header">
+            <h2 id="gen-cloze-title" class="card__title">✏️ Complete as lacunas</h2>
+            <p class="card__meta">Preencha e confira</p>
+          </header>
+          <div id="gen-cloze"></div>
+          <div class="gen-actions">
+            <button type="button" class="btn btn--sm" id="gen-cloze-check">Conferir respostas</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="gen-cloze-reveal">Mostrar respostas</button>
+          </div>
+          <p class="form__hint" id="gen-cloze-result" hidden></p>
+        </section>
+
+        <!-- Perguntas de compreensão -->
+        <section class="card" aria-labelledby="gen-q-title">
+          <header class="card__header">
+            <h2 id="gen-q-title" class="card__title">❓ Perguntas de compreensão</h2>
+          </header>
+          <ol class="gen-questions" id="gen-questions"></ol>
+        </section>
+
+        <!-- Desafio de escrita -->
+        <section class="card" aria-labelledby="gen-w-title">
+          <header class="card__header">
+            <h2 id="gen-w-title" class="card__title">📝 Desafio de escrita</h2>
+          </header>
+          <p class="writing__prompt" id="gen-writing"></p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- pdf.js: lê o texto de PDFs no próprio navegador (carrega da internet) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/gerador.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Só o site vai para o GitHub (repositório público).
+# Anotações pessoais
+*.md
+# Só servem no computador
+*.bat
+servidor.py
+.claude/
+graphify-out/
+# Backup do progresso (dados pessoais)
+my-english-learning-*.json

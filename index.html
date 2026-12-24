@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dashboard · My English Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+  <div class="layout">
+
+    <!-- ===== SIDEBAR: navegação principal ===== -->
+    <aside class="sidebar" aria-label="Menu principal">
+      <a href="index.html" class="brand">
+        <span class="brand__logo" aria-hidden="true">EN</span>
+        <span class="brand__name">My English<br><small>Learning</small></span>
+      </a>
+
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link is-active" aria-current="page"><span class="nav__icon" aria-hidden="true">▦</span><span class="nav__text">Dashboard</span></a></li>
+          <li><a href="aulas.html" class="nav__link"><span class="nav__icon" aria-hidden="true">▶</span><span class="nav__text">Minhas aulas</span></a></li>
+          <li><a href="trilhas.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◈</span><span class="nav__text">Trilhas</span></a></li>
+          <li><a href="historico.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◷</span><span class="nav__text">Histórico</span></a></li>
+          <li><a href="caderno.html" class="nav__link"><span class="nav__icon" aria-hidden="true">✎</span><span class="nav__text">Meu caderno</span></a></li>
+          <li><a href="estatisticas.html" class="nav__link"><span class="nav__icon" aria-hidden="true">▤</span><span class="nav__text">Estatísticas</span></a></li>
+          <li><a href="gerador.html" class="nav__link"><span class="nav__icon" aria-hidden="true">✦</span><span class="nav__text">Gerador</span></a></li>
+          <li><a href="teste.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◎</span><span class="nav__text">Teste de nível</span></a></li>
+          <li><a href="treino.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◉</span><span class="nav__text">Treinar</span></a></li>
+          <li><a href="vocabulario.html" class="nav__link"><span class="nav__icon" aria-hidden="true">Aa</span><span class="nav__text">Vocabulário</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="main">
+
+      <header class="page-header">
+        <div>
+          <p class="page-header__eyebrow">Dashboard</p>
+          <h1 class="page-header__title">Olá, <span data-field="name">estudante</span>! 👋</h1>
+          <p class="page-header__subtitle">Bom te ver de novo. Vamos continuar de onde você parou?</p>
+        </div>
+        <span class="badge-demo" id="demo-badge" role="note" hidden>Dados ilustrativos</span>
+      </header>
+
+      <!-- Cards de indicadores -->
+      <section class="stats" aria-labelledby="stats-title">
+        <h2 id="stats-title" class="visually-hidden">Indicadores</h2>
+
+        <article class="card stat">
+          <p class="stat__label">Nível atual</p>
+          <p class="stat__value" data-field="level">–</p>
+          <p class="stat__hint" id="level-hint"><a href="teste.html">fazer o teste de nível</a></p>
+        </article>
+        <article class="card stat">
+          <p class="stat__label">Aulas concluídas</p>
+          <p class="stat__value" data-field="done">0</p>
+          <p class="stat__hint" data-field="done-hint">de 0 cadastradas</p>
+        </article>
+        <article class="card stat">
+          <p class="stat__label">Aulas pendentes</p>
+          <p class="stat__value" data-field="pending">0</p>
+          <p class="stat__hint" data-field="pending-hint">em 0 trilha(s)</p>
+        </article>
+        <article class="card stat">
+          <p class="stat__label">Horas estudadas</p>
+          <p class="stat__value" data-field="hours">0h</p>
+          <p class="stat__hint">total acumulado</p>
+        </article>
+      </section>
+
+      <!-- Ponto fraco: calculado em pontos-fracos.js a partir do teste e dos treinos -->
+      <section class="card weak-card" aria-labelledby="weak-title">
+        <div class="weak-card__info">
+          <h2 id="weak-title" class="card__meta">🎯 Meu ponto fraco</h2>
+          <p class="weak-card__name" data-field="weak-name">Ainda não descoberto</p>
+          <p class="card__meta" data-field="weak-hint">Faça o teste de nível para descobrir.</p>
+        </div>
+        <a class="btn" id="weak-link" href="teste.html">Fazer o teste</a>
+      </section>
+
+      <div class="grid">
+        <!-- Atividade semanal: barras feitas só com CSS -->
+        <section class="card weekly" aria-labelledby="weekly-title">
+          <header class="card__header">
+            <h2 id="weekly-title" class="card__title">Atividade semanal</h2>
+            <p class="card__meta" data-field="week-total">0 min nos últimos 7 dias</p>
+          </header>
+          <ol class="bars" id="weekly-bars"><!-- preenchido pelo dashboard.js --></ol>
+        </section>
+
+        <!-- Progresso geral: anel com conic-gradient -->
+        <section class="card progress" aria-labelledby="progress-title">
+          <header class="card__header">
+            <h2 id="progress-title" class="card__title">Progresso geral</h2>
+          </header>
+          <div class="ring" id="progress-ring" style="--progress: 0" role="img" aria-label="0% concluído">
+            <span class="ring__value" data-field="progress">0%</span>
+          </div>
+          <p class="card__meta" data-field="progress-hint">0 de 0 aulas concluídas</p>
+        </section>
+
+        <!-- Continuidade dos estudos -->
+        <section class="card next" aria-labelledby="next-title">
+          <header class="card__header">
+            <h2 id="next-title" class="card__title">Continue estudando</h2>
+          </header>
+          <article class="lesson" id="next-lesson" hidden>
+            <div class="lesson__thumb" aria-hidden="true">▶</div>
+            <div class="lesson__info">
+              <span class="tag" data-field="next-category"></span>
+              <h3 class="lesson__title" data-field="next-title"></h3>
+              <p class="lesson__meta" data-field="next-meta"></p>
+            </div>
+            <a href="aulas.html" class="btn" id="next-link">Continuar</a>
+          </article>
+          <p class="empty" id="next-empty">Nenhuma aula pendente. Cadastre aulas em <strong>Minhas aulas</strong>.</p>
+        </section>
+
+        <!-- Atividades recentes -->
+        <section class="card recent" aria-labelledby="recent-title">
+          <header class="card__header">
+            <h2 id="recent-title" class="card__title">Atividades recentes</h2>
+          </header>
+          <ul class="timeline" id="recent-list"><!-- preenchido pelo dashboard.js --></ul>
+          <p class="empty" id="recent-empty">Ainda não há estudos registrados.</p>
+        </section>
+      </div>
+
+      <!-- Levar os dados para outro aparelho: backup.js -->
+      <section class="card backup" aria-labelledby="backup-title">
+        <div>
+          <h2 id="backup-title" class="card__title">Levar meus dados</h2>
+          <p class="card__meta">Seu progresso fica só neste navegador. Baixe o arquivo aqui e carregue no outro aparelho.</p>
+          <p class="card__meta" id="backup-message" role="status"></p>
+        </div>
+        <div class="backup__actions">
+          <button type="button" class="btn" id="backup-download">Baixar meus dados</button>
+          <button type="button" class="btn btn--ghost" id="backup-load">Carregar arquivo</button>
+          <input type="file" id="backup-file" accept=".json,application/json" hidden>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- A ordem importa: dados → tela → início -->
+  <script src="js/data.js"></script>
+  <script src="js/pontos-fracos.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

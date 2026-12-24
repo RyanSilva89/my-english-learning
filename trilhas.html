@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Trilhas · My English Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="tracks">
+  <div class="layout">
+
+    <aside class="sidebar" aria-label="Menu principal">
+      <a href="index.html" class="brand">
+        <span class="brand__logo" aria-hidden="true">EN</span>
+        <span class="brand__name">My English<br><small>Learning</small></span>
+      </a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link"><span class="nav__icon" aria-hidden="true">▦</span><span class="nav__text">Dashboard</span></a></li>
+          <li><a href="aulas.html" class="nav__link"><span class="nav__icon" aria-hidden="true">▶</span><span class="nav__text">Minhas aulas</span></a></li>
+          <li><a href="trilhas.html" class="nav__link is-active" aria-current="page"><span class="nav__icon" aria-hidden="true">◈</span><span class="nav__text">Trilhas</span></a></li>
+          <li><a href="historico.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◷</span><span class="nav__text">Histórico</span></a></li>
+          <li><a href="caderno.html" class="nav__link"><span class="nav__icon" aria-hidden="true">✎</span><span class="nav__text">Meu caderno</span></a></li>
+          <li><a href="estatisticas.html" class="nav__link"><span class="nav__icon" aria-hidden="true">▤</span><span class="nav__text">Estatísticas</span></a></li>
+          <li><a href="gerador.html" class="nav__link"><span class="nav__icon" aria-hidden="true">✦</span><span class="nav__text">Gerador</span></a></li>
+          <li><a href="teste.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◎</span><span class="nav__text">Teste de nível</span></a></li>
+          <li><a href="treino.html" class="nav__link"><span class="nav__icon" aria-hidden="true">◉</span><span class="nav__text">Treinar</span></a></li>
+          <li><a href="vocabulario.html" class="nav__link"><span class="nav__icon" aria-hidden="true">Aa</span><span class="nav__text">Vocabulário</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="page-header__eyebrow">Trilhas</p>
+          <h1 class="page-header__title">Suas trilhas de estudo</h1>
+          <p class="page-header__subtitle">O progresso de cada trilha, somando as aulas que você cadastrou.</p>
+        </div>
+      </header>
+
+      <ul class="tracks-grid" id="tracks-list"><!-- preenchido pelo trilhas.js --></ul>
+      <p class="empty" id="tracks-empty" hidden>Nenhuma aula cadastrada ainda. Comece em <a href="aulas.html">Minhas aulas</a>.</p>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/trilhas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
