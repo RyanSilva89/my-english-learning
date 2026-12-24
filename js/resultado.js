@@ -150,6 +150,7 @@ function renderResultCard(data, lesson) {
       input.value = "";
       done.textContent = `✔ Salvo: ${[total ? `${total} palavra(s) no Vocabulário` : "", withQuiz ? "miniquiz desta aula" : ""].filter(Boolean).join(" e ")}.`;
       if (withQuiz) renderMiniQuiz(data, lesson);
+      done.scrollIntoView({ block: "center" }); // a lista some e a página encolhe: mantém o aviso à vista
     });
   }
 }
