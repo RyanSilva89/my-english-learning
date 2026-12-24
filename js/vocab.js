@@ -133,6 +133,7 @@ function renderLists() {
     <div class="cards-grid">${allLists().map((list) => {
       const s = listStats(vocabData, list);
       const queue = buildQueue(vocabData, list).length;
+      const listStory = storyOfList(list.id); // história para ver as frases antes dos cartões
       return `<section class="card vocab-list">
         <h2 class="vocab-list__name">${list.name}</h2>
         <p class="card__meta">${list.description}</p>
@@ -142,7 +143,9 @@ function renderLists() {
           <span><strong>${s.unseen}</strong> novas</span>
         </div>
         <div class="dist__track"><span class="dist__fill" style="width:${s.total ? (s.mastered / s.total) * 100 : 0}%"></span></div>
+        ${listStory ? `<p class="card__meta">${vocabData.storiesDone?.[listStory.id] ? "✔ História lida. Pode repetir quando quiser." : "Comece pela história: você vê as frases em uma situação antes de revisar."}</p>` : ""}
         <div class="form__actions test-actions">
+          ${listStory ? `<button class="btn ${vocabData.storiesDone?.[listStory.id] ? "btn--ghost" : ""}" data-story="${list.id}">📖 ${listStory.title}</button>` : ""}
           ${list.custom && !s.total
             ? `<p class="card__meta">Nenhuma palavra ainda. Salve as que aparecerem nos seus vídeos.</p>`
             : `<button class="btn" data-study="${list.id}" ${queue ? "" : "disabled"}>${queue ? `Estudar (${queue})` : "Nada para hoje ✔"}</button>
@@ -154,6 +157,8 @@ function renderLists() {
 
   vocabRoot().querySelectorAll("[data-study]").forEach((b) =>
     b.addEventListener("click", () => startRound(findList(b.dataset.study))));
+  vocabRoot().querySelectorAll("[data-story]").forEach((b) =>
+    b.addEventListener("click", () => startStory(storyOfList(b.dataset.story))));
   vocabRoot().querySelectorAll("[data-see]").forEach((b) =>
     b.addEventListener("click", () => renderFullList(findList(b.dataset.see))));
   document.querySelector("#vocab-add").addEventListener("click", () => renderAddForm());
@@ -269,6 +274,7 @@ function startRound(list) {
 function renderCard() {
   const item = round.queue[round.i];
   const isRetry = round.i >= round.firstLen;
+  const from = storyLineOf(item.id); // de onde veio esta frase
   vocabRoot().innerHTML = `
     <section class="card vocab-card">
       <header class="card__header">
@@ -279,6 +285,7 @@ function renderCard() {
       <p class="vocab-card__pt">${escapeHtml(item.pt)}</p>
       <div id="vocab-answer" hidden>
         <p class="vocab-card__en">${escapeHtml(item.en)} <button class="vocab-speak" id="vocab-speak" aria-label="Ouvir">🔊</button></p>
+        ${from ? `<p class="vocab-card__from">📖 Na história, logo antes: ${from.speaker ? `${escapeHtml(from.speaker)}: ` : ""}<span lang="en">${escapeHtml(from.text)}</span></p>` : ""}
         <div class="form__actions vocab-card__grade">
           <button class="btn btn--danger" id="vocab-wrong">✗ Errei</button>
           <button class="btn" id="vocab-right">✓ Acertei</button>

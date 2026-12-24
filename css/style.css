@@ -655,3 +655,30 @@ button.btn { border: none; cursor: pointer; }
 /* ---------- Levar meus dados (backup.js) ---------- */
 .backup { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: var(--space); }
 .backup__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Histórias (historia.js) ---------- */
+.story { max-width: 760px; display: flex; flex-direction: column; gap: 16px; }
+.story .card__header { margin-bottom: 0; }
+.story__help { color: var(--text-muted); font-size: .92rem; }
+.story__key { color: #7FB0FF; font-weight: 600; }
+.story__lines { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.story__line { display: flex; align-items: flex-start; gap: 6px; padding: 4px; border-radius: var(--radius-sm); }
+.story__line.is-playing { background: rgba(59, 130, 246, .15); }
+.story__text { flex: 1; min-width: 0; padding: 4px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.story__who { display: block; font-size: .75rem; color: var(--text-muted); }
+.story__pt { display: block; color: var(--text-muted); font-size: .88rem; }
+.story__question { font-size: 1.25rem; font-weight: 700; }
+.story__options { display: flex; flex-direction: column; gap: 10px; }
+.story__option { width: 100%; text-align: left; }
+.story__option.is-right { border-color: #34D399 !important; color: #34D399; }
+.story__option.is-wrong { border-color: #F87171 !important; color: #F87171; }
+.story__feedback { margin-bottom: 12px; }
+.story__answer { display: flex; flex-wrap: wrap; gap: 8px; min-height: 60px; padding: 8px; border: 1px dashed var(--border); border-radius: var(--radius-sm); }
+.story__tiles { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; }
+.story__tile { min-height: 44px; padding: 8px 14px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); font: inherit; font-weight: 600; cursor: pointer; }
+.story__tile:hover { border-color: var(--primary); }
+.story__done { align-self: center; font-size: 1.15rem; font-weight: 600; color: #7FB0FF; }
+.story__cards { padding-left: 20px; }
+.story .btn[disabled]:not(.story__option) { opacity: .5; cursor: not-allowed; }
+.story__text:focus-visible, .story__tile:focus-visible, .vocab-speak:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.vocab-card__from { color: var(--text-muted); font-size: .88rem; margin: -8px 0 20px; }
