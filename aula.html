@@ -92,12 +92,13 @@
           <!-- ===== Perguntas da aula (feitas pelo Gemini) ===== -->
           <section class="card teacher" id="perguntas" aria-labelledby="teacher-title" hidden>
             <header class="card__header">
-              <h2 id="teacher-title" class="card__title">💬 Perguntas da aula</h2>
+              <h2 id="teacher-title" class="card__title">💬 Pergunte ao professor</h2>
               <p class="card__meta">Sugestão para depois do vídeo</p>
             </header>
-            <p>O professor no Gemini faz 5 perguntas sobre este vídeo e corrige suas respostas. O botão copia o pedido abaixo: é só colar na conversa.</p>
-            <label class="visually-hidden" for="teacher-message">Pedido para o professor</label>
-            <textarea id="teacher-message" rows="3" readonly></textarea>
+            <p>Escolha um pedido e mude o texto como quiser. O botão copia tudo: é só colar na conversa do Gemini.</p>
+            <div class="teacher__options" id="teacher-options" role="group" aria-label="Tipo de pedido"><!-- botões criados pelo lesson.js --></div>
+            <label class="form__hint" for="teacher-message">Seu pedido (pode editar)</label>
+            <textarea id="teacher-message" rows="5" maxlength="2000"></textarea>
             <a class="btn" id="teacher-open" target="_blank" rel="noopener">Copiar pedido e abrir o Gemini ↗</a>
             <p class="form__hint" id="teacher-hint" role="status">Não lembra a palavra em inglês? Responda em português: o professor mostra quais palavras aprender.</p>
             <details>

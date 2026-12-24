@@ -720,7 +720,9 @@ button.btn { border: none; cursor: pointer; }
   width: 100%; padding: 10px 12px; color: inherit;
   background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
 }
-.teacher textarea { min-height: 110px; resize: vertical; }
+.teacher textarea { min-height: 140px; resize: vertical; }
 .teacher textarea:focus-visible, .teacher input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.teacher__options { display: flex; flex-wrap: wrap; gap: 8px; }
+.teacher__options [aria-pressed="true"] { border-color: var(--primary) !important; color: var(--primary); }
 .teacher summary { cursor: pointer; }
 .teacher details .form { margin-top: 12px; }

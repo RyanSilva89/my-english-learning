@@ -173,7 +173,7 @@ function renderWriting(data, lesson) {
   });
 }
 
-/* ---------- Perguntas da aula (professor no Gemini) ----------
+/* ---------- Pergunte ao professor (Gemini) ----------
    O site não conversa com o Gemini: ele só copia o pedido e abre a página.
    Assim não precisa de chave de acesso, que ficaria visível no código. */
 
@@ -189,15 +189,29 @@ function isGeminiUrl(text) {
   }
 }
 
-function teacherMessage(lesson, videoId) {
-  return `Quero praticar com este vídeo: https://www.youtube.com/watch?v=${videoId}\n` +
-    `Faça 5 perguntas simples em inglês (nível ${lesson.level}) e não mostre as respostas. Espere eu responder e depois corrija.`;
+// Pedidos prontos. São só um começo: o texto pode ser editado antes de copiar.
+const TEACHER_REQUESTS = [
+  { id: "perguntas", label: "❓ Perguntas",
+    text: (level) => `Faça 5 perguntas simples em inglês (nível ${level}) e não mostre as respostas. Espere eu responder e depois corrija.` },
+  { id: "explicacao", label: "📖 Explicação",
+    text: (level) => `Explique esta aula em português simples: o assunto, os pontos principais e exemplos em inglês (nível ${level}). Depois me faça 5 perguntas, sem mostrar as respostas.` },
+  { id: "anotacoes", label: "📝 Anotações",
+    text: () => "Preciso fazer anotações desta aula. Primeiro me faça 3 perguntas curtas para eu lembrar o que entendi. Depois das minhas respostas, sugira anotações curtas para eu guardar." },
+  { id: "desafio", label: "✍️ Desafio",
+    text: (level) => `Sugira um desafio curto de escrita em inglês sobre esta aula (nível ${level}). Não mostre a resposta. Espere eu escrever e depois corrija.` },
+  { id: "duvida", label: "💭 Minha dúvida",
+    text: () => "Tenho uma dúvida sobre esta aula: " }
+];
+
+function teacherMessage(request, lesson, videoId) {
+  return `Aula: https://www.youtube.com/watch?v=${videoId}\n${request.text(lesson.level)}`;
 }
 
 function renderTeacher(data, lesson) {
   const videoId = getYouTubeId(lesson.youtubeUrl);
   if (!videoId) return; // o Gemini não consegue ver aulas de outros sites
   const card = document.querySelector("#perguntas");
+  const options = document.querySelector("#teacher-options");
   const message = document.querySelector("#teacher-message");
   const open = document.querySelector("#teacher-open");
   const hint = document.querySelector("#teacher-hint");
@@ -205,7 +219,32 @@ function renderTeacher(data, lesson) {
   const saved = document.querySelector("#teacher-saved");
 
   const teacherUrl = () => (isGeminiUrl(data.profile.teacherUrl) ? data.profile.teacherUrl : TEACHER_DEFAULT_URL);
-  message.value = teacherMessage(lesson, videoId);
+
+  // Cada pedido guarda o que você editou enquanto a página está aberta: trocar de botão não apaga nada
+  const drafts = {};
+  let current = null;
+  const choose = (request) => {
+    if (current) drafts[current.id] = message.value;
+    current = request;
+    message.value = drafts[request.id] ?? teacherMessage(request, lesson, videoId);
+    options.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.request === request.id)));
+  };
+  TEACHER_REQUESTS.forEach((request) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn--ghost btn--sm";
+    button.dataset.request = request.id;
+    button.textContent = request.label;
+    button.addEventListener("click", () => {
+      choose(request);
+      if (request.id !== "duvida") return;
+      message.focus(); // cursor no fim, pronto para escrever a dúvida
+      message.setSelectionRange(message.value.length, message.value.length);
+    });
+    options.append(button);
+  });
+  choose(TEACHER_REQUESTS[0]);
+
   open.href = teacherUrl();
   form.elements.url.value = data.profile.teacherUrl || "";
   card.hidden = false;
